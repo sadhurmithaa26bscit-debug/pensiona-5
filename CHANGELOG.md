@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [1d4416b] - 2026-12-31 14:25:00 IST
+
+- **Progression**: `5aaa613` --> `3ab05eb` --> `1d4416b`
+- **Old Commit Hash**: `5aaa613`
+- **New Commit Hash**: `1d4416b`
+- **Timestamp (IST)**: `2026-12-31 14:25:00 IST`
+- **Commit Message**: `fix(responsive): prevent welcome overflow and expand widget tests`
+
+### Progression Summary
+Wrapped Source-Code/lib/screens/welcome_screen.dart in LayoutBuilder + SingleChildScrollView so small phones and Large text scaling never overflow vertically.
+Updated Source-Code/test/widget_test.dart to test the real app entry flow (Welcome -> Get Started -> 5-tab navigation across Home, Categories, Topics, Progress, and Recent).
+Added widget tests for SearchScreen filtering and QuizScreen incomplete-submission validation alongside the PensionPlan unit test.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__12-06-38.log continues to cover this VS Code session.
+The user requested making all screens responsive and accessible, testing navigation, buttons, search, quiz, and calculator, and fixing errors.
+The commit delivers the responsive WelcomeScreen fix and expanded widget test suite (note: flutter CLI is not installed in this shell).
+
+---
+
 ## [5aaa613] - 2026-12-31 14:21:45 IST
 
 - **Progression**: `4584562` --> `e751941` --> `5aaa613`
