@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [e8e7e26] - 2026-12-31 14:32:00 IST
+
+- **Progression**: `283ae71` --> `9112fe6` --> `e8e7e26`
+- **Old Commit Hash**: `283ae71`
+- **New Commit Hash**: `e8e7e26`
+- **Timestamp (IST)**: `2026-12-31 14:32:00 IST`
+- **Commit Message**: `feat(preview): add standalone visual browser preview of Pensiona`
+
+### Progression Summary
+Added preview/index.html as a standalone, zero-setup visual preview of Pensiona styled in navy blue, white, and light green.
+Allows instant viewing of the Welcome screen, Home dashboard, Categories, Topics, Quiz, and Retirement Calculator in any browser.
+Note: APK compilation and JDK bundling require a local Flutter/Android SDK installation and cannot be generated in this shell.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__12-06-38.log continues to cover this VS Code session.
+The user requested a visual app preview alongside APK, README, and JDK downloads in one path.
+The commit delivers the interactive HTML preview and pushes it to GitHub alongside the existing README and Flutter source code.
+
+---
+
 ## [283ae71] - 2026-12-31 14:29:45 IST
 
 - **Progression**: `1d4416b` --> `ca39b4a` --> `283ae71`
