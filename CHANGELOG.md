@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [d8ab1ff] - 2026-12-31 13:19:00 IST
+
+- **Progression**: `8a14292` --> `6482db1` --> `d8ab1ff`
+- **Old Commit Hash**: `8a14292`
+- **New Commit Hash**: `d8ab1ff`
+- **Timestamp (IST)**: `2026-12-31 13:19:00 IST`
+- **Commit Message**: `feat(quiz): display correct/incorrect counts and answer explanations`
+
+### Progression Summary
+Enhanced Source-Code/lib/screens/quiz_screen.dart to show explicit Correct and Incorrect count badges in the quiz score summary card.
+Added a highlighted feedback box below each question showing whether the selected answer was correct or incorrect, the right option, and its explanation.
+Maintained the navy blue, white, and light green theme with clear contrast.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__12-06-38.log continues to cover this VS Code session.
+The user requested displaying quiz scores along with correct and incorrect answers and explanations for each question, pushed automatically.
+The commit delivers the enhanced result summary and per-question explanation cards in QuizScreen.
+
+---
+
 ## [8a14292] - 2026-12-31 13:17:15 IST
 
 - **Progression**: `902cc30` --> `c12e32c` --> `8a14292`
