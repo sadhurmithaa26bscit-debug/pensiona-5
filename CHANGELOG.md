@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [2c41c38] - 2026-12-31 13:10:15 IST
+
+- **Progression**: `31c0d93` --> `42486d2` --> `2c41c38`
+- **Old Commit Hash**: `31c0d93`
+- **New Commit Hash**: `2c41c38`
+- **Timestamp (IST)**: `2026-12-31 13:10:15 IST`
+- **Commit Message**: `feat(topics): add simple real-life examples to every pension topic`
+
+### Progression Summary
+Added a realLifeExample field to GuideTopic in Source-Code/lib/models/guide_data.dart with relatable, beginner-friendly examples for all six pension topics.
+Updated Source-Code/lib/screens/topics_screen.dart to display each topic's example inside a light green callout box with a lightbulb icon.
+Helps new learners connect concepts like compounding, NPS tiers, EPF vs PPF, annuities, inflation, and nomination to everyday situations.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__12-06-38.log continues to cover this VS Code session.
+The user requested simple real-life examples for every pension topic to help beginners understand concepts, pushed automatically.
+The commit delivers the examples in guide_data.dart and renders them on TopicsScreen.
+
+---
+
 ## [31c0d93] - 2026-12-31 13:07:45 IST
 
 - **Progression**: `91a7f73` --> `08f21fc` --> `31c0d93`
