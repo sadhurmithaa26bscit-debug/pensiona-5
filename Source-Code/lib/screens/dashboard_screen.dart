@@ -10,6 +10,7 @@ import 'eligibility_screen.dart';
 import 'faq_screen.dart';
 import 'glossary_screen.dart';
 import 'quiz_screen.dart';
+import 'reminders_screen.dart';
 import 'saved_guides_screen.dart';
 import 'search_screen.dart';
 
@@ -419,6 +420,33 @@ class DashboardScreen extends StatelessWidget {
                 savedGuides.isEmpty
                     ? 'Bookmark important guides to read anytime.'
                     : '${savedGuides.length} guide(s) bookmarked.',
+              ),
+              trailing: const Icon(Icons.chevron_right),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Card(
+            child: ListTile(
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const RemindersScreen(),
+                ),
+              ),
+              leading: const CircleAvatar(
+                backgroundColor: AppTheme.lightGreen,
+                child: Icon(
+                  Icons.notifications_active_outlined,
+                  color: AppTheme.navy,
+                ),
+              ),
+              title: Text(
+                'Study Reminders',
+                style: theme.textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              subtitle: const Text(
+                'Optional alerts for guides and quizzes.',
               ),
               trailing: const Icon(Icons.chevron_right),
             ),

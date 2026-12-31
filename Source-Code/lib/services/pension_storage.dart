@@ -8,6 +8,9 @@ class PensionStorage {
   static const _completedKey = 'pensiona_completed_guides_v1';
   static const _recentKey = 'pensiona_recent_guides_v1';
   static const _quizScoresKey = 'pensiona_quiz_scores_v1';
+  static const _guideReminderKey = 'pensiona_guide_reminder_v1';
+  static const _quizReminderKey = 'pensiona_quiz_reminder_v1';
+  static const _reminderTimeKey = 'pensiona_reminder_time_v1';
 
   Future<List<PensionPlan>> loadPlans() async {
     final prefs = await SharedPreferences.getInstance();
@@ -85,5 +88,26 @@ class PensionStorage {
       _quizScoresKey,
       scores.map((s) => s.toString()).toList(),
     );
+  }
+
+  Future<({bool guideReminder, bool quizReminder, String reminderTime})>
+      loadReminders() async {
+    final prefs = await SharedPreferences.getInstance();
+    return (
+      guideReminder: prefs.getBool(_guideReminderKey) ?? false,
+      quizReminder: prefs.getBool(_quizReminderKey) ?? false,
+      reminderTime: prefs.getString(_reminderTimeKey) ?? 'Evening (7:00 PM)',
+    );
+  }
+
+  Future<void> saveReminders({
+    required bool guideReminder,
+    required bool quizReminder,
+    required String reminderTime,
+  }) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_guideReminderKey, guideReminder);
+    await prefs.setBool(_quizReminderKey, quizReminder);
+    await prefs.setString(_reminderTimeKey, reminderTime);
   }
 }
