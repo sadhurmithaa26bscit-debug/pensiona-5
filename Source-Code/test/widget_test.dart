@@ -1,6 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pensiona/app.dart';
 import 'package:pensiona/models/pension_plan.dart';
+import 'package:pensiona/screens/search_screen.dart';
+import 'package:pensiona/screens/quiz_screen.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -27,14 +30,62 @@ void main() {
     expect(plan.estimatedMonthlyPension, greaterThan(0));
   });
 
-  testWidgets('Pensiona renders home dashboard and bottom navigation',
-      (tester) async {
+  testWidgets('Welcome screen navigates to 5-tab dashboard', (tester) async {
     await tester.pumpWidget(const PensionaApp());
     await tester.pumpAndSettle();
 
     expect(find.text('Pensiona'), findsOneWidget);
-    expect(find.text('Calculate'), findsOneWidget);
-    expect(find.text('History'), findsOneWidget);
-    expect(find.text('Guide'), findsOneWidget);
+    expect(find.text('Get Started'), findsOneWidget);
+
+    await tester.tap(find.text('Get Started'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Home'), findsOneWidget);
+    expect(find.text('Categories'), findsOneWidget);
+    expect(find.text('Topics'), findsOneWidget);
+    expect(find.text('Progress'), findsOneWidget);
+    expect(find.text('Recent'), findsOneWidget);
+
+    await tester.tap(find.text('Categories'));
+    await tester.pumpAndSettle();
+    expect(find.text('Government Pension'), findsOneWidget);
+
+    await tester.tap(find.text('Topics'));
+    await tester.pumpAndSettle();
+    expect(find.text('Popular Topics'), findsOneWidget);
+
+    await tester.tap(find.text('Progress'));
+    await tester.pumpAndSettle();
+    expect(find.text('Quiz Scores'), findsOneWidget);
+
+    await tester.tap(find.text('Recent'));
+    await tester.pumpAndSettle();
+    expect(find.text('Recently Viewed Guides'), findsOneWidget);
+  });
+
+  testWidgets('SearchScreen filters categories and glossary terms',
+      (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: SearchScreen()));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField), 'annuity');
+    await tester.pumpAndSettle();
+
+    expect(find.text('Annuity'), findsOneWidget);
+  });
+
+  testWidgets('QuizScreen displays score prompt when incomplete',
+      (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: QuizScreen()));
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(find.text('Calculate Score'), 200);
+    await tester.tap(find.text('Calculate Score'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Please answer all questions to see your score.'),
+      findsOneWidget,
+    );
   });
 }
