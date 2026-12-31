@@ -312,6 +312,45 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                         label: 'Estimated Monthly Pension',
                         value: formatCurrency(result.estimatedMonthlyPension),
                       ),
+                      const SizedBox(height: 16),
+                      Text(
+                        'Contributions vs. Compounding Growth',
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                          color: colors.onPrimaryContainer,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(999),
+                        child: LinearProgressIndicator(
+                          value: result.projectedCorpus <= 0
+                              ? 0
+                              : (result.totalInvested / result.projectedCorpus)
+                                  .clamp(0.0, 1.0),
+                          minHeight: 12,
+                          backgroundColor: const Color(0xFFA8E6CF),
+                          valueColor: AlwaysStoppedAnimation<Color>(
+                            colors.primary,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        'Dark bar = money you contribute • Light green = assumed return growth',
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: colors.onPrimaryContainer.withValues(alpha: 0.8),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        'Educational estimate only: actual retirement returns '
+                        'vary with market performance and scheme rules.',
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: colors.onPrimaryContainer.withValues(alpha: 0.85),
+                          fontStyle: FontStyle.italic,
+                        ),
+                      ),
                     ],
                   ),
                 ),
