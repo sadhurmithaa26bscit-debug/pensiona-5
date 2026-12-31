@@ -29,6 +29,7 @@ class GuideTopic {
     required this.category,
     required this.readMinutes,
     required this.summary,
+    required this.realLifeExample,
     required this.isPopular,
   });
 
@@ -37,6 +38,7 @@ class GuideTopic {
   final String category;
   final int readMinutes;
   final String summary;
+  final String realLifeExample;
   final bool isPopular;
 }
 
@@ -146,6 +148,8 @@ const kGuideTopics = <GuideTopic>[
     category: 'National Pension System',
     readMinutes: 4,
     summary: 'See why starting five years earlier makes a major difference at retirement.',
+    realLifeExample:
+        'Ananya starts saving ₹3,000/month at age 25, while Ravi starts saving the same amount at age 35. By age 60 (at 8% return), Ananya builds more than double Ravi’s corpus simply because her money had 10 extra years to grow.',
     isPopular: true,
   ),
   GuideTopic(
@@ -154,6 +158,8 @@ const kGuideTopics = <GuideTopic>[
     category: 'National Pension System',
     readMinutes: 5,
     summary: 'Compare lock-in rules, tax deductions, and withdrawal flexibility.',
+    realLifeExample:
+        'Karthik puts his long-term retirement money into Tier I to claim tax savings and keep it locked until 60. He uses Tier II for a separate emergency cushion he can withdraw anytime.',
     isPopular: true,
   ),
   GuideTopic(
@@ -162,6 +168,8 @@ const kGuideTopics = <GuideTopic>[
     category: 'EPF & PPF',
     readMinutes: 4,
     summary: 'Understand eligibility, interest rates, and maturity rules side by side.',
+    realLifeExample:
+        'Meera works at a private firm, so her employer matches her monthly EPF contribution automatically. Her brother Arun is a freelancer, so he opens a PPF account on his own to build safe, tax-free savings.',
     isPopular: true,
   ),
   GuideTopic(
@@ -170,6 +178,8 @@ const kGuideTopics = <GuideTopic>[
     category: 'Annuity Plans',
     readMinutes: 3,
     summary: 'Pick the right payout timing based on your retirement age and needs.',
+    realLifeExample:
+        'Mr. Sharma retires at 60 and buys an immediate annuity so his monthly pension starts next month. Ms. Nair is 52 and buys a deferred annuity so her payouts begin only when she turns 60.',
     isPopular: false,
   ),
   GuideTopic(
@@ -178,6 +188,8 @@ const kGuideTopics = <GuideTopic>[
     category: 'Senior Citizen Schemes',
     readMinutes: 6,
     summary: 'Step up contributions annually and diversify income streams safely.',
+    realLifeExample:
+        'If a family spends ₹25,000/month today, rising prices mean the same lifestyle could cost much more in 20 years. Priya increases her monthly pension saving by 5–10% every year when she gets a salary hike.',
     isPopular: true,
   ),
   GuideTopic(
@@ -186,6 +198,8 @@ const kGuideTopics = <GuideTopic>[
     category: 'EPF & PPF',
     readMinutes: 3,
     summary: 'Keep nominee details up to date across every retirement account.',
+    realLifeExample:
+        'After getting married, Suresh updates his spouse as the nominee in both his EPF and NPS accounts. This ensures his family can claim the funds quickly without legal delays if anything happens to him.',
     isPopular: false,
   ),
 ];

@@ -91,6 +91,46 @@ class TopicsScreen extends StatelessWidget {
                           color: colors.onSurfaceVariant,
                         ),
                       ),
+                      const SizedBox(height: 10),
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: AppTheme.lightGreen.withValues(alpha: 0.28),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Row(
+                              children: [
+                                Icon(
+                                  Icons.lightbulb_outline,
+                                  size: 16,
+                                  color: AppTheme.navy,
+                                ),
+                                SizedBox(width: 6),
+                                Text(
+                                  'Real-life example',
+                                  style: TextStyle(
+                                    color: AppTheme.navy,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              topic.realLifeExample,
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: colors.onSurface,
+                                height: 1.4,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                       const SizedBox(height: 8),
                       Text(
                         '${topic.readMinutes} min read • Tap to mark viewed',
