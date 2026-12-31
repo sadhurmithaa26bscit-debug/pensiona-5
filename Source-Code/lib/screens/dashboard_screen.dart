@@ -4,6 +4,7 @@ import '../models/guide_data.dart';
 import '../models/pension_plan.dart';
 import '../theme/app_theme.dart';
 import '../utils/formatters.dart';
+import 'eligibility_screen.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({
@@ -155,6 +156,33 @@ class DashboardScreen extends StatelessWidget {
                   ],
                 ),
               ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Card(
+            child: ListTile(
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const EligibilityScreen(),
+                ),
+              ),
+              leading: const CircleAvatar(
+                backgroundColor: AppTheme.lightGreen,
+                child: Icon(
+                  Icons.fact_check_outlined,
+                  color: AppTheme.navy,
+                ),
+              ),
+              title: Text(
+                'Eligibility & Age Rules',
+                style: theme.textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              subtitle: const Text(
+                'See entry ages and scheme-specific conditions.',
+              ),
+              trailing: const Icon(Icons.chevron_right),
             ),
           ),
           const SizedBox(height: 20),
