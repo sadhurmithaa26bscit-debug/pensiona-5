@@ -7,6 +7,7 @@ import '../utils/formatters.dart';
 import 'application_guide_screen.dart';
 import 'documents_screen.dart';
 import 'eligibility_screen.dart';
+import 'glossary_screen.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({
@@ -237,6 +238,33 @@ class DashboardScreen extends StatelessWidget {
               ),
               subtitle: const Text(
                 'Step-by-step procedures and where to submit.',
+              ),
+              trailing: const Icon(Icons.chevron_right),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Card(
+            child: ListTile(
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const GlossaryScreen(),
+                ),
+              ),
+              leading: const CircleAvatar(
+                backgroundColor: AppTheme.lightGreen,
+                child: Icon(
+                  Icons.menu_book_outlined,
+                  color: AppTheme.navy,
+                ),
+              ),
+              title: Text(
+                'Pension Glossary',
+                style: theme.textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              subtitle: const Text(
+                'Simple definitions of key retirement terms.',
               ),
               trailing: const Icon(Icons.chevron_right),
             ),
