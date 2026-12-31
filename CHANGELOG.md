@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [db7ae51] - 2026-12-31 12:31:30 IST
+
+- **Progression**: `ea20826` --> `e5685c9` --> `db7ae51`
+- **Old Commit Hash**: `ea20826`
+- **New Commit Hash**: `db7ae51`
+- **Timestamp (IST)**: `2026-12-31 12:31:30 IST`
+- **Commit Message**: `feat(ui): add Pensiona welcome screen with logo and Get Started`
+
+### Progression Summary
+Added Source-Code/lib/screens/welcome_screen.dart with the Pensiona logo badge, a navy growth-bar retirement illustration, welcome copy, and a Get Started button.
+Updated Source-Code/lib/app.dart to display the welcome screen on launch and transition into the four-tab app shell when Get Started is tapped.
+Styled the screen consistently with the navy blue, white, and light green AppTheme palette.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__12-06-38.log continues to cover this VS Code session.
+The user requested a welcome screen with the Pensiona logo, a pension-related illustration, welcome message, and Get Started button, pushed automatically.
+The commit delivers WelcomeScreen and wires it into the app entry flow.
+
+---
+
 ## [ea20826] - 2026-12-31 12:28:30 IST
 
 - **Progression**: `6c40c52` --> `2e53682` --> `ea20826`
