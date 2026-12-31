@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [4584562] - 2026-12-31 14:19:15 IST
+
+- **Progression**: `279520c` --> `696ae29` --> `4584562`
+- **Old Commit Hash**: `279520c`
+- **New Commit Hash**: `4584562`
+- **Timestamp (IST)**: `2026-12-31 14:19:15 IST`
+- **Commit Message**: `feat(reminders): add optional guide and quiz reminder settings`
+
+### Progression Summary
+Added Source-Code/lib/screens/reminders_screen.dart with optional toggles for Pension Guide Reminders and Quiz Reminders plus preferred reminder time chips.
+Extended Source-Code/lib/services/pension_storage.dart to persist reminder preferences offline via SharedPreferences.
+Added a Study Reminders quick-access card to Source-Code/lib/screens/dashboard_screen.dart right below Saved Guides.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__12-06-38.log continues to cover this VS Code session.
+The user requested optional notifications to remind users to read pension guides and complete quizzes, pushed automatically.
+The commit delivers RemindersScreen with persistent offline notification preferences.
+
+---
+
 ## [279520c] - 2026-12-31 14:17:00 IST
 
 - **Progression**: `09c659e` --> `7051302` --> `279520c`
