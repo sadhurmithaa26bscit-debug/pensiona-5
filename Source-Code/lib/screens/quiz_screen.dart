@@ -184,6 +184,48 @@ class _QuizScreenState extends State<QuizScreen> {
                       ),
                     ),
                     if (_submitted) ...[
+                      const SizedBox(height: 12),
+                      Row(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 6,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppTheme.lightGreen,
+                              borderRadius: BorderRadius.circular(999),
+                            ),
+                            child: Text(
+                              'Correct: $score',
+                              style: const TextStyle(
+                                color: AppTheme.navy,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 12,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 6,
+                            ),
+                            decoration: BoxDecoration(
+                              color: Colors.red.shade100,
+                              borderRadius: BorderRadius.circular(999),
+                            ),
+                            child: Text(
+                              'Incorrect: ${_questions.length - score}',
+                              style: TextStyle(
+                                color: Colors.red.shade900,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 12,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                       const SizedBox(height: 14),
                       FilledButton.icon(
                         style: FilledButton.styleFrom(
@@ -331,12 +373,38 @@ class _QuestionCard extends StatelessWidget {
             ],
             if (submitted) ...[
               const SizedBox(height: 6),
-              Text(
-                question.explanation,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: colors.onSurfaceVariant,
-                  fontStyle: FontStyle.italic,
-                  height: 1.4,
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: selectedIndex == question.correctIndex
+                      ? AppTheme.lightGreen.withValues(alpha: 0.25)
+                      : Colors.red.withValues(alpha: 0.08),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      selectedIndex == question.correctIndex
+                          ? 'Correct answer!'
+                          : 'Incorrect — Correct answer: ${question.options[question.correctIndex]}',
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: selectedIndex == question.correctIndex
+                            ? AppTheme.lightGreenDeep
+                            : Colors.red.shade800,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      question.explanation,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: colors.onSurface,
+                        height: 1.4,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],
