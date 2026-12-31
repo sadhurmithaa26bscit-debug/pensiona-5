@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [31c0d93] - 2026-12-31 13:07:45 IST
+
+- **Progression**: `91a7f73` --> `08f21fc` --> `31c0d93`
+- **Old Commit Hash**: `91a7f73`
+- **New Commit Hash**: `31c0d93`
+- **Timestamp (IST)**: `2026-12-31 13:07:45 IST`
+- **Commit Message**: `feat(guide): add step-by-step pension procedure and where-to-apply page`
+
+### Progression Summary
+Added Source-Code/lib/screens/application_guide_screen.dart with a 6-step pension application procedure in simple, beginner-friendly English.
+Included a Where to Apply section covering Government Pension, Private Pension/EPF, NPS, Family Pension, and Disability Pension.
+Added a How to Apply quick-access card to Source-Code/lib/screens/dashboard_screen.dart right below Required Documents.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__12-06-38.log continues to cover this VS Code session.
+The user requested a step-by-step guide explaining pension procedures and where to apply, pushed automatically.
+The commit delivers ApplicationGuideScreen and links it from the Home dashboard.
+
+---
+
 ## [91a7f73] - 2026-12-31 13:02:30 IST
 
 - **Progression**: `a43fcd6` --> `0c76edc` --> `d5b3494` --> `91a7f73`
