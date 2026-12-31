@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [7561383] - 2026-12-31 15:34:30 IST
+
+- **Progression**: `e8e7e26` --> `7a86a8c` --> `7561383`
+- **Old Commit Hash**: `e8e7e26`
+- **New Commit Hash**: `7561383`
+- **Timestamp (IST)**: `2026-12-31 15:34:30 IST`
+- **Commit Message**: `ci(android): add GitHub Actions workflow to build release APK`
+
+### Progression Summary
+Added .github/workflows/build-apk.yml to automatically compile Source-Code/ into a release Android APK on GitHub Actions.
+Configured Java 17 (Temurin) and Flutter stable, running flutter pub get and flutter build apk --release on every push to main or manual trigger.
+Uploads app-release.apk as the downloadable artifact pensiona-release-apk (90-day retention).
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__12-06-38.log continues to cover this VS Code session.
+The user requested building the app in GitHub Actions and getting the shareable link of the app.
+The commit delivers the CI workflow and pushes it to GitHub to trigger the cloud APK build automatically.
+
+---
+
 ## [e8e7e26] - 2026-12-31 14:32:00 IST
 
 - **Progression**: `283ae71` --> `9112fe6` --> `e8e7e26`
