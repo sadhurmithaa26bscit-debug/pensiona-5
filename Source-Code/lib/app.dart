@@ -1,10 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'models/guide_data.dart';
 import 'models/pension_plan.dart';
 import 'screens/calculator_screen.dart';
+import 'screens/categories_screen.dart';
 import 'screens/dashboard_screen.dart';
-import 'screens/guide_screen.dart';
-import 'screens/history_screen.dart';
+import 'screens/progress_screen.dart';
+import 'screens/recent_guides_screen.dart';
+import 'screens/topics_screen.dart';
 import 'screens/welcome_screen.dart';
 import 'services/pension_storage.dart';
 import 'theme/app_theme.dart';
@@ -21,6 +24,8 @@ class _PensionaAppState extends State<PensionaApp> {
   bool _showWelcome = true;
   int _selectedIndex = 0;
   List<PensionPlan> _plans = const [];
+  final Set<String> _completedGuideIds = <String>{'t1'};
+  final List<GuideTopic> _recentGuides = <GuideTopic>[kGuideTopics.first];
 
   @override
   void initState() {
@@ -39,34 +44,30 @@ class _PensionaAppState extends State<PensionaApp> {
     await _loadPlans();
   }
 
-  Future<void> _deletePlan(String id) async {
-    await _storage.deletePlan(id);
-    await _loadPlans();
+  void _openGuide(GuideTopic topic) {
+    setState(() {
+      _completedGuideIds.add(topic.id);
+      _recentGuides.removeWhere((g) => g.id == topic.id);
+      _recentGuides.insert(0, topic);
+    });
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('Added "${topic.title}" to Recently Viewed.')),
+    );
   }
 
-  Future<void> _clearAll() async {
-    await _storage.clearAll();
-    await _loadPlans();
+  void _openCalculator(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => Scaffold(
+          appBar: AppBar(title: const Text('Pension Calculator')),
+          body: CalculatorScreen(onSavePlan: _savePlan),
+        ),
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    final destinations = <Widget>[
-      DashboardScreen(
-        latestPlan: _plans.isEmpty ? null : _plans.first,
-        savedCount: _plans.length,
-        onCalculate: () => setState(() => _selectedIndex = 1),
-        onOpenHistory: () => setState(() => _selectedIndex = 2),
-      ),
-      CalculatorScreen(onSavePlan: _savePlan),
-      HistoryScreen(
-        plans: _plans,
-        onDeletePlan: _deletePlan,
-        onClearAll: _clearAll,
-      ),
-      const GuideScreen(),
-    ];
-
     return MaterialApp(
       title: 'Pensiona',
       debugShowCheckedModeBanner: false,
@@ -77,35 +78,79 @@ class _PensionaAppState extends State<PensionaApp> {
           ? WelcomeScreen(
               onGetStarted: () => setState(() => _showWelcome = false),
             )
-          : Scaffold(
-              body: IndexedStack(index: _selectedIndex, children: destinations),
-              bottomNavigationBar: NavigationBar(
-                selectedIndex: _selectedIndex,
-                onDestinationSelected: (index) =>
-                    setState(() => _selectedIndex = index),
-                destinations: const [
-                  NavigationDestination(
-                    icon: Icon(Icons.home_outlined),
-                    selectedIcon: Icon(Icons.home),
-                    label: 'Home',
+          : Builder(
+              builder: (context) {
+                final screens = <Widget>[
+                  DashboardScreen(
+                    key: const ValueKey('home'),
+                    latestPlan: _plans.isEmpty ? null : _plans.first,
+                    savedCount: _plans.length,
+                    onCalculate: () => _openCalculator(context),
+                    onOpenHistory: () => setState(() => _selectedIndex = 4),
                   ),
-                  NavigationDestination(
-                    icon: Icon(Icons.calculate_outlined),
-                    selectedIcon: Icon(Icons.calculate),
-                    label: 'Calculate',
+                  CategoriesScreen(
+                    key: const ValueKey('categories'),
+                    onSelectCategory: () => setState(() => _selectedIndex = 2),
                   ),
-                  NavigationDestination(
-                    icon: Icon(Icons.history_outlined),
-                    selectedIcon: Icon(Icons.history),
-                    label: 'History',
+                  TopicsScreen(
+                    key: const ValueKey('topics'),
+                    completedIds: _completedGuideIds,
+                    onOpenGuide: _openGuide,
                   ),
-                  NavigationDestination(
-                    icon: Icon(Icons.menu_book_outlined),
-                    selectedIcon: Icon(Icons.menu_book),
-                    label: 'Guide',
+                  ProgressScreen(
+                    key: const ValueKey('progress'),
+                    completedIds: _completedGuideIds,
+                    onContinueLearning: () =>
+                        setState(() => _selectedIndex = 2),
                   ),
-                ],
-              ),
+                  RecentGuidesScreen(
+                    key: const ValueKey('recent'),
+                    recentGuides: _recentGuides,
+                    onBrowseTopics: () => setState(() => _selectedIndex = 2),
+                  ),
+                ];
+
+                return Scaffold(
+                  body: AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 240),
+                    switchInCurve: Curves.easeOutCubic,
+                    switchOutCurve: Curves.easeInCubic,
+                    child: screens[_selectedIndex],
+                  ),
+                  bottomNavigationBar: NavigationBar(
+                    selectedIndex: _selectedIndex,
+                    onDestinationSelected: (index) =>
+                        setState(() => _selectedIndex = index),
+                    destinations: const [
+                      NavigationDestination(
+                        icon: Icon(Icons.home_outlined),
+                        selectedIcon: Icon(Icons.home),
+                        label: 'Home',
+                      ),
+                      NavigationDestination(
+                        icon: Icon(Icons.category_outlined),
+                        selectedIcon: Icon(Icons.category),
+                        label: 'Categories',
+                      ),
+                      NavigationDestination(
+                        icon: Icon(Icons.local_fire_department_outlined),
+                        selectedIcon: Icon(Icons.local_fire_department),
+                        label: 'Topics',
+                      ),
+                      NavigationDestination(
+                        icon: Icon(Icons.insights_outlined),
+                        selectedIcon: Icon(Icons.insights),
+                        label: 'Progress',
+                      ),
+                      NavigationDestination(
+                        icon: Icon(Icons.history_outlined),
+                        selectedIcon: Icon(Icons.history),
+                        label: 'Recent',
+                      ),
+                    ],
+                  ),
+                );
+              },
             ),
     );
   }
