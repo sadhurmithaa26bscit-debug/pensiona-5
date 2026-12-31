@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [57881f5] - 2026-12-31 12:34:30 IST
+
+- **Progression**: `db7ae51` --> `1fac5db` --> `57881f5`
+- **Old Commit Hash**: `db7ae51`
+- **New Commit Hash**: `57881f5`
+- **Timestamp (IST)**: `2026-12-31 12:34:30 IST`
+- **Commit Message**: `feat(nav): add smooth navigation across Home, Categories, Topics, Progress, and Recent`
+
+### Progression Summary
+Added Source-Code/lib/models/guide_data.dart with pension categories (NPS, EPF & PPF, Annuity Plans, Senior Citizen Schemes) and sample guide topics.
+Created four new screens: CategoriesScreen, TopicsScreen, ProgressScreen, and RecentGuidesScreen styled with the navy, white, and light green theme.
+Updated Source-Code/lib/app.dart to animate smoothly between Home, Categories, Topics, Progress, and Recent using AnimatedSwitcher and NavigationBar.
+Kept the Pension Calculator accessible directly from Home via push navigation.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__12-06-38.log continues to cover this VS Code session.
+The user requested smooth navigation between Home, pension categories, popular topics, learning progress, and recently viewed guides, pushed automatically.
+The commit delivers the five-tab navigation flow and live tracking of completed and recently viewed guides.
+
+---
+
 ## [db7ae51] - 2026-12-31 12:31:30 IST
 
 - **Progression**: `ea20826` --> `e5685c9` --> `db7ae51`
