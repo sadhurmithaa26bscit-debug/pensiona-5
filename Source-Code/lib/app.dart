@@ -29,6 +29,7 @@ class _PensionaAppState extends State<PensionaApp> {
   final List<GuideTopic> _recentGuides = <GuideTopic>[kGuideTopics.first];
   final List<int> _quizScores = <int>[];
   int _totalQuizQuestions = 6;
+  double _textScale = 1.0;
 
   @override
   void initState() {
@@ -139,6 +140,15 @@ class _PensionaAppState extends State<PensionaApp> {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: ThemeMode.system,
+      builder: (context, child) {
+        final mediaQuery = MediaQuery.of(context);
+        return MediaQuery(
+          data: mediaQuery.copyWith(
+            textScaler: TextScaler.linear(_textScale),
+          ),
+          child: child ?? const SizedBox.shrink(),
+        );
+      },
       home: _showWelcome
           ? WelcomeScreen(
               onGetStarted: () => setState(() => _showWelcome = false),
@@ -158,6 +168,9 @@ class _PensionaAppState extends State<PensionaApp> {
                         .toList(),
                     onToggleBookmark: _toggleBookmark,
                     onQuizCompleted: _recordQuizScore,
+                    textScale: _textScale,
+                    onTextScaleChanged: (value) =>
+                        setState(() => _textScale = value),
                     onCalculate: () => _openCalculator(context),
                     onOpenCategories: () => setState(() => _selectedIndex = 1),
                     onOpenTopics: () => setState(() => _selectedIndex = 2),

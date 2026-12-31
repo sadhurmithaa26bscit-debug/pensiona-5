@@ -13,6 +13,7 @@ import 'quiz_screen.dart';
 import 'reminders_screen.dart';
 import 'saved_guides_screen.dart';
 import 'search_screen.dart';
+import 'settings_screen.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({
@@ -25,6 +26,8 @@ class DashboardScreen extends StatelessWidget {
     required this.savedGuides,
     required this.onToggleBookmark,
     required this.onQuizCompleted,
+    required this.textScale,
+    required this.onTextScaleChanged,
     required this.onCalculate,
     required this.onOpenCategories,
     required this.onOpenTopics,
@@ -41,6 +44,8 @@ class DashboardScreen extends StatelessWidget {
   final List<GuideTopic> savedGuides;
   final void Function(GuideTopic topic) onToggleBookmark;
   final void Function(int score, int total) onQuizCompleted;
+  final double textScale;
+  final ValueChanged<double> onTextScaleChanged;
   final VoidCallback onCalculate;
   final VoidCallback onOpenCategories;
   final VoidCallback onOpenTopics;
@@ -105,6 +110,18 @@ class DashboardScreen extends StatelessWidget {
                   ),
                 ),
                 icon: const Icon(Icons.search_rounded),
+              ),
+              IconButton(
+                tooltip: 'Profile & Settings',
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => SettingsScreen(
+                      textScale: textScale,
+                      onTextScaleChanged: onTextScaleChanged,
+                    ),
+                  ),
+                ),
+                icon: const Icon(Icons.settings_outlined),
               ),
               FilledButton.tonalIcon(
                 onPressed: onCalculate,
