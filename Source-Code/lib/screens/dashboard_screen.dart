@@ -4,6 +4,7 @@ import '../models/guide_data.dart';
 import '../models/pension_plan.dart';
 import '../theme/app_theme.dart';
 import '../utils/formatters.dart';
+import 'documents_screen.dart';
 import 'eligibility_screen.dart';
 
 class DashboardScreen extends StatelessWidget {
@@ -181,6 +182,33 @@ class DashboardScreen extends StatelessWidget {
               ),
               subtitle: const Text(
                 'See entry ages and scheme-specific conditions.',
+              ),
+              trailing: const Icon(Icons.chevron_right),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Card(
+            child: ListTile(
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const DocumentsScreen(),
+                ),
+              ),
+              leading: const CircleAvatar(
+                backgroundColor: AppTheme.lightGreen,
+                child: Icon(
+                  Icons.folder_open_outlined,
+                  color: AppTheme.navy,
+                ),
+              ),
+              title: Text(
+                'Required Documents',
+                style: theme.textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              subtitle: const Text(
+                'Identity proof, age proof, bank details, and forms.',
               ),
               trailing: const Icon(Icons.chevron_right),
             ),
