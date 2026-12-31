@@ -33,18 +33,49 @@ class _PensionaAppState extends State<PensionaApp> {
   @override
   void initState() {
     super.initState();
-    _loadPlans();
+    _loadLocalData();
   }
 
-  Future<void> _loadPlans() async {
-    final loaded = await _storage.loadPlans();
+  Future<void> _loadLocalData() async {
+    final loadedPlans = await _storage.loadPlans();
+    final loadedBookmarks = await _storage.loadBookmarks();
+    final loadedCompleted = await _storage.loadCompletedGuides();
+    final loadedRecentIds = await _storage.loadRecentGuideIds();
+    final loadedQuizScores = await _storage.loadQuizScores();
+
+    final recentTopics = <GuideTopic>[];
+    for (final id in loadedRecentIds) {
+      for (final topic in kGuideTopics) {
+        if (topic.id == id) {
+          recentTopics.add(topic);
+          break;
+        }
+      }
+    }
+
     if (!mounted) return;
-    setState(() => _plans = loaded);
+    setState(() {
+      _plans = loadedPlans;
+      _bookmarkedIds
+        ..clear()
+        ..addAll(loadedBookmarks);
+      _completedGuideIds
+        ..clear()
+        ..addAll(loadedCompleted);
+      _recentGuides
+        ..clear()
+        ..addAll(recentTopics);
+      _quizScores
+        ..clear()
+        ..addAll(loadedQuizScores);
+    });
   }
 
   Future<void> _savePlan(PensionPlan plan) async {
     await _storage.savePlan(plan);
-    await _loadPlans();
+    final loaded = await _storage.loadPlans();
+    if (!mounted) return;
+    setState(() => _plans = loaded);
   }
 
   void _openGuide(GuideTopic topic) {
@@ -53,6 +84,8 @@ class _PensionaAppState extends State<PensionaApp> {
       _recentGuides.removeWhere((g) => g.id == topic.id);
       _recentGuides.insert(0, topic);
     });
+    _storage.saveCompletedGuides(_completedGuideIds);
+    _storage.saveRecentGuideIds(_recentGuides.map((g) => g.id).toList());
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text('Added "${topic.title}" to Recently Viewed.')),
     );
@@ -67,6 +100,7 @@ class _PensionaAppState extends State<PensionaApp> {
         _bookmarkedIds.remove(topic.id);
       }
     });
+    _storage.saveBookmarks(_bookmarkedIds);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
@@ -83,6 +117,7 @@ class _PensionaAppState extends State<PensionaApp> {
       _quizScores.add(score);
       _totalQuizQuestions = total;
     });
+    _storage.saveQuizScores(_quizScores);
   }
 
   void _openCalculator(BuildContext context) {

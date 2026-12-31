@@ -4,6 +4,10 @@ import '../models/pension_plan.dart';
 
 class PensionStorage {
   static const _plansKey = 'pensiona_saved_plans_v1';
+  static const _bookmarksKey = 'pensiona_bookmarks_v1';
+  static const _completedKey = 'pensiona_completed_guides_v1';
+  static const _recentKey = 'pensiona_recent_guides_v1';
+  static const _quizScoresKey = 'pensiona_quiz_scores_v1';
 
   Future<List<PensionPlan>> loadPlans() async {
     final prefs = await SharedPreferences.getInstance();
@@ -35,5 +39,51 @@ class PensionStorage {
   Future<void> clearAll() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_plansKey);
+  }
+
+  Future<Set<String>> loadBookmarks() async {
+    final prefs = await SharedPreferences.getInstance();
+    final list = prefs.getStringList(_bookmarksKey);
+    return list == null ? <String>{'t1'} : list.toSet();
+  }
+
+  Future<void> saveBookmarks(Set<String> ids) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList(_bookmarksKey, ids.toList());
+  }
+
+  Future<Set<String>> loadCompletedGuides() async {
+    final prefs = await SharedPreferences.getInstance();
+    final list = prefs.getStringList(_completedKey);
+    return list == null ? <String>{'t1'} : list.toSet();
+  }
+
+  Future<void> saveCompletedGuides(Set<String> ids) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList(_completedKey, ids.toList());
+  }
+
+  Future<List<String>> loadRecentGuideIds() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getStringList(_recentKey) ?? const ['t1'];
+  }
+
+  Future<void> saveRecentGuideIds(List<String> ids) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList(_recentKey, ids);
+  }
+
+  Future<List<int>> loadQuizScores() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getStringList(_quizScoresKey) ?? const [];
+    return raw.map((e) => int.tryParse(e) ?? 0).toList();
+  }
+
+  Future<void> saveQuizScores(List<int> scores) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList(
+      _quizScoresKey,
+      scores.map((s) => s.toString()).toList(),
+    );
   }
 }
