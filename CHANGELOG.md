@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [6bf8b85] - 2026-12-31 12:40:30 IST
+
+- **Progression**: `4bb2dfa` --> `b7859ae` --> `6bf8b85`
+- **Old Commit Hash**: `4bb2dfa`
+- **New Commit Hash**: `6bf8b85`
+- **Timestamp (IST)**: `2026-12-31 12:40:30 IST`
+- **Commit Message**: `feat(categories): add Government, Private, Planning, Family, Disability, and NPS`
+
+### Progression Summary
+Updated kPensionCategories in Source-Code/lib/models/guide_data.dart to include all six requested pension categories.
+Added Government Pension, Private Pension, Retirement Planning, Family Pension, Disability Pension, and National Pension Scheme.
+Each category includes a tailored description, Material icon, and guide count displayed automatically on both Home and Categories screens.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__12-06-38.log continues to cover this VS Code session.
+The user requested categories for Government pension, private pension, retirement planning, family pension, disability pension, and national pension scheme.
+The commit updates the shared category catalog and pushes both progression commits to GitHub.
+
+---
+
 ## [4bb2dfa] - 2026-12-31 12:36:45 IST
 
 - **Progression**: `57881f5` --> `9fbc532` --> `4bb2dfa`
