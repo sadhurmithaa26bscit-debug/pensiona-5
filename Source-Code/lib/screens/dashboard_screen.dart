@@ -23,6 +23,7 @@ class DashboardScreen extends StatelessWidget {
     required this.recentGuides,
     required this.savedGuides,
     required this.onToggleBookmark,
+    required this.onQuizCompleted,
     required this.onCalculate,
     required this.onOpenCategories,
     required this.onOpenTopics,
@@ -38,6 +39,7 @@ class DashboardScreen extends StatelessWidget {
   final List<GuideTopic> recentGuides;
   final List<GuideTopic> savedGuides;
   final void Function(GuideTopic topic) onToggleBookmark;
+  final void Function(int score, int total) onQuizCompleted;
   final VoidCallback onCalculate;
   final VoidCallback onOpenCategories;
   final VoidCallback onOpenTopics;
@@ -367,7 +369,7 @@ class DashboardScreen extends StatelessWidget {
             child: ListTile(
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute<void>(
-                  builder: (_) => const QuizScreen(),
+                  builder: (_) => QuizScreen(onQuizCompleted: onQuizCompleted),
                 ),
               ),
               leading: const CircleAvatar(

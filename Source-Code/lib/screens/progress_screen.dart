@@ -7,10 +7,16 @@ class ProgressScreen extends StatelessWidget {
   const ProgressScreen({
     super.key,
     required this.completedIds,
+    required this.quizScores,
+    required this.totalQuizQuestions,
+    required this.recentGuides,
     required this.onContinueLearning,
   });
 
   final Set<String> completedIds;
+  final List<int> quizScores;
+  final int totalQuizQuestions;
+  final List<GuideTopic> recentGuides;
   final VoidCallback onContinueLearning;
 
   @override
@@ -20,6 +26,9 @@ class ProgressScreen extends StatelessWidget {
     final total = kGuideTopics.length;
     final done = completedIds.length;
     final ratio = total == 0 ? 0.0 : done / total;
+    final bestScore = quizScores.isEmpty
+        ? null
+        : quizScores.reduce((a, b) => a > b ? a : b);
 
     return SafeArea(
       child: ListView(
@@ -34,12 +43,12 @@ class ProgressScreen extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            'Track the pension guides you have completed.',
+            'Track completed topics, quiz scores, and recently studied subjects.',
             style: theme.textTheme.bodyMedium?.copyWith(
               color: colors.onSurfaceVariant,
             ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 18),
           Card(
             color: AppTheme.navy,
             child: Padding(
@@ -56,7 +65,7 @@ class ProgressScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    '$done of $total guides completed',
+                    '$done of $total topics completed',
                     style: TextStyle(
                       color: AppTheme.white.withValues(alpha: 0.8),
                     ),
@@ -87,7 +96,139 @@ class ProgressScreen extends StatelessWidget {
               ),
             ),
           ),
+          const SizedBox(height: 20),
+          // Quiz Scores Section
+          Text(
+            'Quiz Scores',
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.bold,
+              color: colors.primary,
+            ),
+          ),
+          const SizedBox(height: 10),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: quizScores.isEmpty
+                  ? Row(
+                      children: [
+                        const CircleAvatar(
+                          backgroundColor: AppTheme.lightGreen,
+                          child: Icon(
+                            Icons.quiz_outlined,
+                            color: AppTheme.navy,
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            'No quiz attempts yet. Take the Pension Quiz from Home to see your scores here.',
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              color: colors.onSurfaceVariant,
+                            ),
+                          ),
+                        ),
+                      ],
+                    )
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              'Best Score',
+                              style: theme.textTheme.titleSmall?.copyWith(
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 4,
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppTheme.lightGreen,
+                                borderRadius: BorderRadius.circular(999),
+                              ),
+                              child: Text(
+                                '$bestScore / $totalQuizQuestions',
+                                style: const TextStyle(
+                                  color: AppTheme.navy,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 12,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 10),
+                        for (var i = 0; i < quizScores.length; i++)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 4),
+                            child: Text(
+                              'Attempt ${i + 1}: ${quizScores[i]} / $totalQuizQuestions '
+                              '(${((quizScores[i] / totalQuizQuestions) * 100).round()}%)',
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: colors.onSurfaceVariant,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+            ),
+          ),
+          const SizedBox(height: 20),
+          // Recently Studied Subjects
+          Text(
+            'Recently Studied Subjects',
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.bold,
+              color: colors.primary,
+            ),
+          ),
+          const SizedBox(height: 10),
+          if (recentGuides.isEmpty)
+            const Card(
+              child: ListTile(
+                leading: Icon(Icons.history_edu_outlined),
+                title: Text('No subjects studied yet'),
+                subtitle: Text('Open any guide to track it here.'),
+              ),
+            )
+          else
+            for (final guide in recentGuides.take(3)) ...[
+              Card(
+                child: ListTile(
+                  leading: const CircleAvatar(
+                    backgroundColor: AppTheme.navy,
+                    child: Icon(
+                      Icons.auto_stories_outlined,
+                      color: AppTheme.lightGreen,
+                      size: 20,
+                    ),
+                  ),
+                  title: Text(
+                    guide.title,
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  subtitle: Text('${guide.category} • ${guide.readMinutes} min'),
+                ),
+              ),
+              const SizedBox(height: 8),
+            ],
           const SizedBox(height: 16),
+          // Completed Topics Checklist
+          Text(
+            'Completed Topics',
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.bold,
+              color: colors.primary,
+            ),
+          ),
+          const SizedBox(height: 10),
           for (final topic in kGuideTopics) ...[
             Card(
               child: ListTile(

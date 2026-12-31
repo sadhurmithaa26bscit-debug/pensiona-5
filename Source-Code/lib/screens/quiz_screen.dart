@@ -17,7 +17,12 @@ class _QuizQuestion {
 }
 
 class QuizScreen extends StatefulWidget {
-  const QuizScreen({super.key});
+  const QuizScreen({
+    super.key,
+    this.onQuizCompleted,
+  });
+
+  final void Function(int score, int total)? onQuizCompleted;
 
   @override
   State<QuizScreen> createState() => _QuizScreenState();
@@ -122,6 +127,7 @@ class _QuizScreenState extends State<QuizScreen> {
       return;
     }
     setState(() => _submitted = true);
+    widget.onQuizCompleted?.call(_score, _questions.length);
   }
 
   void _retakeQuiz() {

@@ -27,6 +27,8 @@ class _PensionaAppState extends State<PensionaApp> {
   final Set<String> _completedGuideIds = <String>{'t1'};
   final Set<String> _bookmarkedIds = <String>{'t1'};
   final List<GuideTopic> _recentGuides = <GuideTopic>[kGuideTopics.first];
+  final List<int> _quizScores = <int>[];
+  int _totalQuizQuestions = 6;
 
   @override
   void initState() {
@@ -76,6 +78,13 @@ class _PensionaAppState extends State<PensionaApp> {
     );
   }
 
+  void _recordQuizScore(int score, int total) {
+    setState(() {
+      _quizScores.add(score);
+      _totalQuizQuestions = total;
+    });
+  }
+
   void _openCalculator(BuildContext context) {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
@@ -113,6 +122,7 @@ class _PensionaAppState extends State<PensionaApp> {
                         .where((t) => _bookmarkedIds.contains(t.id))
                         .toList(),
                     onToggleBookmark: _toggleBookmark,
+                    onQuizCompleted: _recordQuizScore,
                     onCalculate: () => _openCalculator(context),
                     onOpenCategories: () => setState(() => _selectedIndex = 1),
                     onOpenTopics: () => setState(() => _selectedIndex = 2),
@@ -134,6 +144,9 @@ class _PensionaAppState extends State<PensionaApp> {
                   ProgressScreen(
                     key: const ValueKey('progress'),
                     completedIds: _completedGuideIds,
+                    quizScores: _quizScores,
+                    totalQuizQuestions: _totalQuizQuestions,
+                    recentGuides: _recentGuides,
                     onContinueLearning: () =>
                         setState(() => _selectedIndex = 2),
                   ),
