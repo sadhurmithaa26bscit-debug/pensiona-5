@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [124a806] - 2026-12-31 14:11:30 IST
+
+- **Progression**: `1a5b516` --> `3da21e1` --> `124a806`
+- **Old Commit Hash**: `1a5b516`
+- **New Commit Hash**: `124a806`
+- **Timestamp (IST)**: `2026-12-31 14:11:30 IST`
+- **Commit Message**: `feat(progress): display completed topics, quiz scores, and recently studied subjects`
+
+### Progression Summary
+Updated Source-Code/lib/screens/progress_screen.dart to display three sections: Quiz Scores (with best score and attempt history), Recently Studied Subjects, and Completed Topics.
+Added an onQuizCompleted callback to Source-Code/lib/screens/quiz_screen.dart to record each submitted score in app state.
+Wired _quizScores and _recentGuides in Source-Code/lib/app.dart and passed onQuizCompleted through Source-Code/lib/screens/dashboard_screen.dart.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__12-06-38.log continues to cover this VS Code session.
+The user requested a progress page displaying completed topics, quiz scores, and recently studied subjects, pushed automatically.
+The commit delivers the enhanced ProgressScreen with live quiz score tracking.
+
+---
+
 ## [1a5b516] - 2026-12-31 13:24:45 IST
 
 - **Progression**: `05259fc` --> `24571cf` --> `1a5b516`
