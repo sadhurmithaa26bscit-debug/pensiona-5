@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5aaa613] - 2026-12-31 14:21:45 IST
+
+- **Progression**: `4584562` --> `e751941` --> `5aaa613`
+- **Old Commit Hash**: `4584562`
+- **New Commit Hash**: `5aaa613`
+- **Timestamp (IST)**: `2026-12-31 14:21:45 IST`
+- **Commit Message**: `feat(settings): add profile, text-size options, notifications, and app info`
+
+### Progression Summary
+Added Source-Code/lib/screens/settings_screen.dart with Profile Information, Text-Size Options (Small, Normal, Large), Notification Preferences link, and Application Information.
+Wired live global text scaling in Source-Code/lib/app.dart via MediaQuery.textScaler so accessibility size changes apply across the entire app.
+Added a Settings gear icon button to the header of Source-Code/lib/screens/dashboard_screen.dart.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__12-06-38.log continues to cover this VS Code session.
+The user requested profile information, text-size options, notification preferences, and application information, pushed automatically.
+The commit delivers SettingsScreen and integrates it into the app shell and dashboard header.
+
+---
+
 ## [4584562] - 2026-12-31 14:19:15 IST
 
 - **Progression**: `279520c` --> `696ae29` --> `4584562`
