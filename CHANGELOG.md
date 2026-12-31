@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [9dff897] - 2026-12-31 13:21:00 IST
+
+- **Progression**: `d8ab1ff` --> `e95d7d6` --> `9dff897`
+- **Old Commit Hash**: `d8ab1ff`
+- **New Commit Hash**: `9dff897`
+- **Timestamp (IST)**: `2026-12-31 13:21:00 IST`
+- **Commit Message**: `feat(dashboard): add Quick Reference section for eligibility, documents, and steps`
+
+### Progression Summary
+Added a compact 3-tile Quick Reference section to Source-Code/lib/screens/dashboard_screen.dart.
+Gives one-tap access to Eligibility (EligibilityScreen), Documents (DocumentsScreen), and Steps (ApplicationGuideScreen).
+Styled with navy blue circular badges and light green icons matching the Pensiona theme.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__12-06-38.log continues to cover this VS Code session.
+The user requested a quick reference section containing pension eligibility, required documents, and application steps, pushed automatically.
+The commit delivers the Quick Reference tile row on the Home dashboard.
+
+---
+
 ## [d8ab1ff] - 2026-12-31 13:19:00 IST
 
 - **Progression**: `8a14292` --> `6482db1` --> `d8ab1ff`
