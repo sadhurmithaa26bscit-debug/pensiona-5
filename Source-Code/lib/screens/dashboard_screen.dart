@@ -7,6 +7,7 @@ import '../utils/formatters.dart';
 import 'application_guide_screen.dart';
 import 'documents_screen.dart';
 import 'eligibility_screen.dart';
+import 'faq_screen.dart';
 import 'glossary_screen.dart';
 
 class DashboardScreen extends StatelessWidget {
@@ -265,6 +266,33 @@ class DashboardScreen extends StatelessWidget {
               ),
               subtitle: const Text(
                 'Simple definitions of key retirement terms.',
+              ),
+              trailing: const Icon(Icons.chevron_right),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Card(
+            child: ListTile(
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const FaqScreen(),
+                ),
+              ),
+              leading: const CircleAvatar(
+                backgroundColor: AppTheme.lightGreen,
+                child: Icon(
+                  Icons.help_outline_rounded,
+                  color: AppTheme.navy,
+                ),
+              ),
+              title: Text(
+                'Pension FAQs',
+                style: theme.textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              subtitle: const Text(
+                'Common questions with simple, clear answers.',
               ),
               trailing: const Icon(Icons.chevron_right),
             ),
