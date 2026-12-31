@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [4bb2dfa] - 2026-12-31 12:36:45 IST
+
+- **Progression**: `57881f5` --> `9fbc532` --> `4bb2dfa`
+- **Old Commit Hash**: `57881f5`
+- **New Commit Hash**: `4bb2dfa`
+- **Timestamp (IST)**: `2026-12-31 12:36:45 IST`
+- **Commit Message**: `feat(dashboard): display categories, popular topics, progress, and recent guides`
+
+### Progression Summary
+Redesigned Source-Code/lib/screens/dashboard_screen.dart to surface Learning Progress, Pension Categories, Popular Topics, and Recently Viewed Guides in one hub.
+Added a navy blue Learning Progress hero card with a light green completion bar and quick Calc button in the header.
+Updated Source-Code/lib/app.dart to pass live progress counts, recent guides, and section navigation callbacks into DashboardScreen.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__12-06-38.log continues to cover this VS Code session.
+The user requested a dashboard displaying pension categories, popular topics, learning progress, and recently viewed guides, pushed automatically.
+The commit delivers the unified Home dashboard wired to the five-tab navigation shell.
+
+---
+
 ## [57881f5] - 2026-12-31 12:34:30 IST
 
 - **Progression**: `db7ae51` --> `1fac5db` --> `57881f5`
