@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [91a7f73] - 2026-12-31 13:02:30 IST
+
+- **Progression**: `a43fcd6` --> `0c76edc` --> `d5b3494` --> `91a7f73`
+- **Old Commit Hash**: `d5b3494`
+- **New Commit Hash**: `91a7f73`
+- **Timestamp (IST)**: `2026-12-31 13:02:30 IST`
+- **Commit Message**: `feat(documents): add required pension documents checklist page`
+
+### Progression Summary
+Added Source-Code/lib/screens/documents_screen.dart with a beginner-friendly checklist covering identity proof, age proof, bank details, and application documents.
+Included the navy blue, white, and light green header card, section checklists, and a matching-details tip card.
+Added a Required Documents quick-access card to Source-Code/lib/screens/dashboard_screen.dart right below Eligibility & Age Rules.
+Also pushed the preceding Eligibility & Age Rules page commit (d5b3494).
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__12-06-38.log continues to cover this VS Code session.
+The user requested an explanation of commonly required documents including identity proof, age proof, bank details, and application documents, pushed automatically.
+The commit delivers DocumentsScreen and wires it into the Home dashboard.
+
+---
+
 ## [a43fcd6] - 2026-12-31 12:43:15 IST
 
 - **Progression**: `6bf8b85` --> `e659399` --> `a43fcd6`
