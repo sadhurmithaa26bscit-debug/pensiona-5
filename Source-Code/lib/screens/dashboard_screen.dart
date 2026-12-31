@@ -10,6 +10,7 @@ import 'eligibility_screen.dart';
 import 'faq_screen.dart';
 import 'glossary_screen.dart';
 import 'quiz_screen.dart';
+import 'search_screen.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({
@@ -88,6 +89,15 @@ class DashboardScreen extends StatelessWidget {
                 ],
               ),
               const Spacer(),
+              IconButton(
+                tooltip: 'Search Pensiona',
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const SearchScreen(),
+                  ),
+                ),
+                icon: const Icon(Icons.search_rounded),
+              ),
               FilledButton.tonalIcon(
                 onPressed: onCalculate,
                 icon: const Icon(Icons.calculate_outlined, size: 18),
