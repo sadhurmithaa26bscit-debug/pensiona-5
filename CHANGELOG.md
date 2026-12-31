@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [a43fcd6] - 2026-12-31 12:43:15 IST
+
+- **Progression**: `6bf8b85` --> `e659399` --> `a43fcd6`
+- **Old Commit Hash**: `6bf8b85`
+- **New Commit Hash**: `a43fcd6`
+- **Timestamp (IST)**: `2026-12-31 12:43:15 IST`
+- **Commit Message**: `feat(guides): add beginner-friendly explanations for every pension category`
+
+### Progression Summary
+Extended PensionCategory in Source-Code/lib/models/guide_data.dart with overview, whoIsItFor, and keyPoints fields.
+Wrote plain, beginner-friendly English explanations for all six categories (Government, Private, Retirement Planning, Family, Disability, and NPS).
+Updated Source-Code/lib/screens/categories_screen.dart to open a detailed bottom sheet when a user taps any category.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__12-06-38.log continues to cover this VS Code session.
+The user requested simple and detailed beginner-friendly explanations for every pension category, pushed automatically.
+The commit delivers the full explanation content and interactive detail view inside the Categories screen.
+
+---
+
 ## [6bf8b85] - 2026-12-31 12:40:30 IST
 
 - **Progression**: `4bb2dfa` --> `b7859ae` --> `6bf8b85`
