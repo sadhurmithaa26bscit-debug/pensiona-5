@@ -10,6 +10,7 @@ import 'eligibility_screen.dart';
 import 'faq_screen.dart';
 import 'glossary_screen.dart';
 import 'quiz_screen.dart';
+import 'saved_guides_screen.dart';
 import 'search_screen.dart';
 
 class DashboardScreen extends StatelessWidget {
@@ -20,6 +21,8 @@ class DashboardScreen extends StatelessWidget {
     required this.completedCount,
     required this.totalGuides,
     required this.recentGuides,
+    required this.savedGuides,
+    required this.onToggleBookmark,
     required this.onCalculate,
     required this.onOpenCategories,
     required this.onOpenTopics,
@@ -33,6 +36,8 @@ class DashboardScreen extends StatelessWidget {
   final int completedCount;
   final int totalGuides;
   final List<GuideTopic> recentGuides;
+  final List<GuideTopic> savedGuides;
+  final void Function(GuideTopic topic) onToggleBookmark;
   final VoidCallback onCalculate;
   final VoidCallback onOpenCategories;
   final VoidCallback onOpenTopics;
@@ -380,6 +385,38 @@ class DashboardScreen extends StatelessWidget {
               ),
               subtitle: const Text(
                 'Multiple-choice questions with auto scoring.',
+              ),
+              trailing: const Icon(Icons.chevron_right),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Card(
+            child: ListTile(
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => SavedGuidesScreen(
+                    savedGuides: savedGuides,
+                    onToggleBookmark: onToggleBookmark,
+                  ),
+                ),
+              ),
+              leading: const CircleAvatar(
+                backgroundColor: AppTheme.lightGreen,
+                child: Icon(
+                  Icons.bookmark_rounded,
+                  color: AppTheme.navy,
+                ),
+              ),
+              title: Text(
+                'Saved Guides',
+                style: theme.textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              subtitle: Text(
+                savedGuides.isEmpty
+                    ? 'Bookmark important guides to read anytime.'
+                    : '${savedGuides.length} guide(s) bookmarked.',
               ),
               trailing: const Icon(Icons.chevron_right),
             ),

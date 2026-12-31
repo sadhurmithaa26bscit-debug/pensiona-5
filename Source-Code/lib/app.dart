@@ -25,6 +25,7 @@ class _PensionaAppState extends State<PensionaApp> {
   int _selectedIndex = 0;
   List<PensionPlan> _plans = const [];
   final Set<String> _completedGuideIds = <String>{'t1'};
+  final Set<String> _bookmarkedIds = <String>{'t1'};
   final List<GuideTopic> _recentGuides = <GuideTopic>[kGuideTopics.first];
 
   @override
@@ -52,6 +53,26 @@ class _PensionaAppState extends State<PensionaApp> {
     });
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text('Added "${topic.title}" to Recently Viewed.')),
+    );
+  }
+
+  void _toggleBookmark(GuideTopic topic) {
+    final added = !_bookmarkedIds.contains(topic.id);
+    setState(() {
+      if (added) {
+        _bookmarkedIds.add(topic.id);
+      } else {
+        _bookmarkedIds.remove(topic.id);
+      }
+    });
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          added
+              ? 'Bookmarked "${topic.title}".'
+              : 'Removed "${topic.title}" from Saved Guides.',
+        ),
+      ),
     );
   }
 
@@ -88,6 +109,10 @@ class _PensionaAppState extends State<PensionaApp> {
                     completedCount: _completedGuideIds.length,
                     totalGuides: kGuideTopics.length,
                     recentGuides: _recentGuides,
+                    savedGuides: kGuideTopics
+                        .where((t) => _bookmarkedIds.contains(t.id))
+                        .toList(),
+                    onToggleBookmark: _toggleBookmark,
                     onCalculate: () => _openCalculator(context),
                     onOpenCategories: () => setState(() => _selectedIndex = 1),
                     onOpenTopics: () => setState(() => _selectedIndex = 2),
@@ -102,7 +127,9 @@ class _PensionaAppState extends State<PensionaApp> {
                   TopicsScreen(
                     key: const ValueKey('topics'),
                     completedIds: _completedGuideIds,
+                    bookmarkedIds: _bookmarkedIds,
                     onOpenGuide: _openGuide,
+                    onToggleBookmark: _toggleBookmark,
                   ),
                   ProgressScreen(
                     key: const ValueKey('progress'),

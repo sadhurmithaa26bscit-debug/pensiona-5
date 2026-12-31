@@ -7,11 +7,15 @@ class TopicsScreen extends StatelessWidget {
   const TopicsScreen({
     super.key,
     required this.completedIds,
+    required this.bookmarkedIds,
     required this.onOpenGuide,
+    required this.onToggleBookmark,
   });
 
   final Set<String> completedIds;
+  final Set<String> bookmarkedIds;
   final void Function(GuideTopic topic) onOpenGuide;
+  final void Function(GuideTopic topic) onToggleBookmark;
 
   @override
   Widget build(BuildContext context) {
@@ -69,6 +73,20 @@ class TopicsScreen extends StatelessWidget {
                             ),
                           ),
                           const Spacer(),
+                          IconButton(
+                            tooltip: bookmarkedIds.contains(topic.id)
+                                ? 'Remove bookmark'
+                                : 'Bookmark guide',
+                            visualDensity: VisualDensity.compact,
+                            icon: Icon(
+                              bookmarkedIds.contains(topic.id)
+                                  ? Icons.bookmark_rounded
+                                  : Icons.bookmark_border_rounded,
+                              color: AppTheme.navy,
+                              size: 22,
+                            ),
+                            onPressed: () => onToggleBookmark(topic),
+                          ),
                           if (completedIds.contains(topic.id))
                             const Icon(
                               Icons.check_circle,
